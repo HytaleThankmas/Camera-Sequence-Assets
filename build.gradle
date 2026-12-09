@@ -30,6 +30,7 @@ dependencies {
 
     compileOnly("org.projectlombok:lombok:$lombokVersion")
     annotationProcessor("org.projectlombok:lombok:$lombokVersion")
+    compileOnly("com.melodic:ThankmasNet:1.1.0")
 }
 
 hytaleTools {
@@ -55,6 +56,7 @@ hytaleTools {
 repositories {
     mavenCentral()
     maven { url "https://www.cursemaven.com" }
+    maven { url = uri("https://gitlab.melodicalbuild.com/api/v4/projects/72/packages/maven") }
 }
 
 idea {

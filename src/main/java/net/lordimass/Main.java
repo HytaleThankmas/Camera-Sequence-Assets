@@ -111,6 +111,7 @@ public class Main extends JavaPlugin {
 
         var commandRegistry = getCommandRegistry();
         commandRegistry.registerCommand(new SequenceCommand());
+        SequenceCommand.registerBusHandler();
         TriggerEffect.CODEC.register("TriggerSequence", TriggerSequenceEffect.class, TriggerSequenceEffect.CODEC);
         Creditor.setup(this);
     }
