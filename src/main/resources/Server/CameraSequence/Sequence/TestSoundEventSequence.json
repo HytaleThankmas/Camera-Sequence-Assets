@@ -23,47 +23,9 @@
     },
     {
       "Id": "Delay",
-      "Duration": 0.5
-    },
-    {
-      "Id": "PlaySequence",
-      "Sequence": {
-        "Type": "Camera",
-        "Keyframes": [
-          {
-            "Id": "CameraFrame",
-            "RelativeToPlayer": false,
-            "Position": {
-              "X": 88,
-              "Y": 130,
-              "Z": 234
-            },
-            "Easing": "Linear",
-            "Look": {
-              "Pitch": -15,
-              "Yaw": 180
-            },
-            "Duration": 0,
-            "DepthOfFieldSettings": "TestDepthOfField"
-          },
-          {
-            "Id": "Delay",
-            "Duration": 1
-          },
-          {
-            "Id": "Message",
-            "Message": "Beep!"
-          },
-          {
-            "Id": "Delay",
-            "Duration": 0.5
-          }
-        ]
-      }
-    },
-    {
-      "Id": "Message",
-      "Message": "Boop!"
+      "Duration": 1
     }
-  ]
+  ],
+  "DisableVoice": true,
+  "HideUi": true
 }

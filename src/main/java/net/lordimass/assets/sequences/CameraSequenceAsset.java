@@ -16,6 +16,7 @@ import net.lordimass.assets.keyframes.CameraKeyframe;
 import net.lordimass.assets.keyframes.GlobalKeyframe;
 import net.lordimass.assets.keyframes.SequenceContext;
 import net.lordimass.assets.keyframes.SequenceKeyframe;
+import net.lordimass.utils.VoiceUtils;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3d;
 import org.jspecify.annotations.NonNull;
@@ -56,13 +57,19 @@ public class CameraSequenceAsset extends PlayerSequenceAsset {
                 CameraSequenceAsset::isHideUI,
                 (a, b) -> a.hideUI = b.hideUI
             )
-            .documentation("Whether the rest of the UI should be hidden while the effect is playing.")
+            .documentation("Whether the rest of the UI should be hidden while the sequence is playing.")
+            .add()
+            .appendInherited(new KeyedCodec<>("DisableVoice", Codec.BOOLEAN),
+                (asset, disableVoice) -> asset.disableVoice = disableVoice,
+                CameraSequenceAsset::isDisableVoice,
+                (a, b) -> a.disableVoice = b.disableVoice)
+            .documentation("Whether the player's voice chat should be disabled while the sequence is playing.")
             .add()
             .build();
 
-
     @Getter private Float baseFov;
     @Getter private boolean hideUI;
+    @Getter private boolean disableVoice;
 
     public CameraSequenceAsset() {
         super();
@@ -72,24 +79,28 @@ public class CameraSequenceAsset extends PlayerSequenceAsset {
         @Nonnull String id,
         @Nonnull SequenceKeyframe initialKeyframe,
         @Nullable Float baseFov,
-        boolean hideUI
+        boolean hideUI,
+        boolean disableVoice
     ) {
         super(id, initialKeyframe);
 
         this.baseFov = baseFov != null ? baseFov : 60;
         this.hideUI = hideUI;
+        this.disableVoice = disableVoice;
     }
 
     public CameraSequenceAsset(
         @Nonnull String id,
         @Nonnull SequenceKeyframe[] keyframes,
         @Nullable Float baseFov,
-        boolean hideUI
+        boolean hideUI,
+        boolean disableVoice
     ) {
         super(id, keyframes);
 
         this.baseFov = baseFov != null ? baseFov : 60;
         this.hideUI = hideUI;
+        this.disableVoice = disableVoice;
     }
 
     /**
@@ -102,6 +113,7 @@ public class CameraSequenceAsset extends PlayerSequenceAsset {
             .onComplete((playerRef1) -> {
                 if (onComplete != null) onComplete.run();
                 showUI(playerRef1);
+                VoiceUtils.enableVoice(playerRef);
             });
 
         // Add keyframes
@@ -200,6 +212,8 @@ public class CameraSequenceAsset extends PlayerSequenceAsset {
     @Override
     void play(@NonNull SequenceContext ctx, @Nonnull PlayerRef playerRef, @Nullable Runnable onComplete) {
         if (hideUI) hideUI(playerRef);
+        if (disableVoice) VoiceUtils.disableVoice(playerRef);
+
         buildSequenceBuilder(playerRef, onComplete).sendTo(playerRef);
 
         // Schedule running global keyframes in time
@@ -232,6 +246,6 @@ public class CameraSequenceAsset extends PlayerSequenceAsset {
     }
 
     public CameraSequenceAsset clone() {
-        return new CameraSequenceAsset(id, keyframes, baseFov, hideUI);
+        return new CameraSequenceAsset(id, keyframes, baseFov, hideUI, disableVoice);
     }
 }

@@ -43,6 +43,9 @@ public class NewCameraSequenceCommand extends AbstractPlayerCommand {
     private final FlagArg hideUiFlag = withFlagArg(
         "hideui", "Hide the player's UI while this sequence is playing"
     );
+    private final FlagArg disableVoiceFlag = withFlagArg(
+        "disablevoice", "Disable player voice chat while the sequence is playing."
+    );
     private final OptionalArg<Float> fovArg = withOptionalArg(
         "basefov", "The base FOV to use for this sequence.", ArgTypes.FLOAT
     );
@@ -100,7 +103,8 @@ public class NewCameraSequenceCommand extends AbstractPlayerCommand {
             seqName,
             new CameraKeyframe.Keyframe(transform, null, null, null, null, null, null),
             fovArg.get(context),
-            hideUiFlag.get(context)
+            hideUiFlag.get(context),
+            disableVoiceFlag.get(context)
         );
 
         HytaleServer.get().getTaskScheduler().execute(() -> {

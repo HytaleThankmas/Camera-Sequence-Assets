@@ -111,7 +111,9 @@
             "Id": "Delay",
             "Duration": 1
           }
-        ]
+        ],
+        "DisableVoice": true,
+        "HideUi": true
       },
       "WaitForCompletion": false
     },

@@ -21,11 +21,6 @@
       "Message": "Test!"
     },
     {
-      "Id": "PlaySequence",
-      "Sequence": "TestSoundEventGlobalSequence",
-      "Global": true
-    },
-    {
       "Id": "SpawnParticle",
       "ParticleName": "MemoryUnlock",
       "RelativeToPlayer": true
@@ -112,5 +107,6 @@
     }
   ],
   "BaseFov": 60,
-  "HideUi": true
+  "HideUi": true,
+  "DisableVoice": true
 }
