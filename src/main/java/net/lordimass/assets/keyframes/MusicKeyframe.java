@@ -1,5 +1,6 @@
 package net.lordimass.assets.keyframes;
 
+import com.hypixel.hytale.assetstore.map.AssetMapWithIndexes;
 import com.hypixel.hytale.builtin.audio.components.ForcedMusicTracker;
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
@@ -35,6 +36,9 @@ public class MusicKeyframe extends GlobalKeyframe {
         var index = music != null
             ? MusicContainer.getAssetMap().getIndex(music)
             : MusicContainer.EMPTY_ID;
+        if (index == AssetMapWithIndexes.NOT_FOUND) {
+            index = MusicContainer.EMPTY_ID;
+        }
 
         var targets = new HashSet<PlayerRef>();
         if (context.targetPlayer() != null) targets.add(context.targetPlayer());

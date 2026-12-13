@@ -11,6 +11,7 @@ import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import lombok.Getter;
 import net.lordimass.assets.sequences.SequenceAsset;
+import net.lordimass.command.SequenceCommand;
 import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.NonNull;
 
@@ -49,7 +50,7 @@ public class TriggerSequenceEffect extends TriggerEffect {
 
         var sequenceAsset = SequenceAsset.getAssetMap().getAsset(sequenceKey);
         if (sequenceAsset == null) return;
-        if (global) sequenceAsset.play(world, null);
+        if (global) SequenceCommand.publishGlobal(sequenceKey, null);
         else sequenceAsset.play(world, playerRef);
     }
 }

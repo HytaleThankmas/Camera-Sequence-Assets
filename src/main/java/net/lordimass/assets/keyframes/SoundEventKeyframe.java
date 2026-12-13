@@ -54,7 +54,10 @@ public class SoundEventKeyframe extends DelayKeyframe {
     @Override
     public void run(SequenceContext context, @Nullable Runnable onCompletion) {
         var soundEvent = getSoundEvent();
-        if (soundEvent == null) return;
+        if (soundEvent == null) {
+            super.run(context, onCompletion);
+            return;
+        }
         var soundEventIndex = SoundEvent.getAssetMap().getIndex(soundEventKey);
         if (context.targetPlayer() != null) {
             playSound(context.targetPlayer(), soundEventIndex);
